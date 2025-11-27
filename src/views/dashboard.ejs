@@ -1,0 +1,83 @@
+<head>
+    <script src="/js/deleteHero.js"></script>
+    <script src="https://kit.fontawesome.com/fce8cb2351.js" crossorigin="anonymous"></script>
+</head>
+
+<section class="bg-teal-900 text-slate-100 p-4 h-full">
+
+    <!-- Mostrar mensaje de éxito si se ha pasado desde el backend -->
+    <% if (typeof successMessage !== "undefined" && successMessage) { %>
+        <div id="mensajeExitoso" class="text-lg text-[#008000] bg-[#e0ffe0] text-center m-auto p-3">
+            <%= successMessage %>
+            <button type="button" onclick="this.parentElement.classList.add('hidden')" class="absolute top-0 right-4">x</button>
+        </div>
+    <% } %>
+
+    <!--div class="flex justify-between m-6 items-center">
+        <h2>Lista de Superheroes</h2>
+        <button type="button" class="px-3 py-2 h-fit border-2 rounded-xl hover:border-transparent hover:bg-rose-900 hover:shadow-md hover:shadow-rose-700" onclick="window.location.href='/api/view/agregar'">Crear Superhéroe</button>
+    </div -->
+
+    <h2 class="text-center mb-4 text-xl">Lista de Superheroes</h2>
+
+    <table class="border">
+        <thead>
+            <tr>
+                <th class="border px-4 py-2 w-[10%]">Superheroe</th>
+                <th class="border px-4 py-2 w-[10%]">Nombre Real</th>
+                <th class="border px-4 py-2 w-[5%]">Edad</th>
+                <th class="border px-4 py-2 w-[10%]">Planeta Origen</th>
+                <th class="border px-4 py-2 w-[15%]">Debilidad</th>
+                <th class="border px-4 py-2 w-[15%]">Poderes</th>
+                <th class="border px-4 py-2 w-[15%]">Aliados</th>
+                <th class="border px-4 py-2 w-[15%]">Enemigos</th>
+                <th class="border px-4 py-2 w-[5%]">Creador</th>
+                <th class="border px-4 py-2">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% superheroes.forEach(superheroe=> { %>
+                <tr>
+                    <td class="border p-4">
+                        <%= superheroe.nombreSuperHeroe %>
+                    </td>
+                    <td class="border p-4">
+                        <%= superheroe.nombreReal %>
+                    </td>
+                    <td class="border p-4 text-center">
+                        <%= superheroe.edad %>
+                    </td>
+                    <td class="border p-4">
+                        <%= superheroe.planetaOrigen %>
+                    </td>
+                    <td class="border p-4">
+                        <%= superheroe.debilidad %>
+                    </td>
+                    <td class="border p-4">
+                        <% superheroe.poderes.forEach(poder => { %>
+                           <li class="list-disc marker:text-violet-500"><%= poder %></li>
+                        <% }) %>
+                    </td>
+                    <td class="border p-4">
+                        <% superheroe.aliados.forEach(aliado => { %>
+                            <li class="list-disc marker:text-violet-500"><%= aliado %></li>
+                        <% }) %>
+                    </td>
+                    <td class="border p-4">
+                        <% superheroe.enemigos.forEach(enemigo => { %>
+                            <li class="list-disc marker:text-violet-500"><%= enemigo %></li>
+                        <% }) %>
+                    </td>
+                    <td class="border p-4">
+                        <%= superheroe.creador %>
+                    </td>
+                    <td class="border text-center p-4">
+                        <button type="button" onclick="window.location.href='/api/heroes/editar/<%= superheroe._id %>'" class="block mx-auto my-3 w-10 h-10 border-2 rounded-xl hover:bg-violet-800 hover:shadow-md hover:shadow-violet-600 hover:border-transparent"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button type="button" onclick="eliminarSuperheroe('<%= superheroe._id %>')" class="block mx-auto my-3 w-10 h-10 border-2 rounded-xl hover:bg-violet-800 hover:shadow-md hover:shadow-violet-600 hover:border-transparent"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</section>
